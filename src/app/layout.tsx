@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 export const metadata: Metadata = {
   title: 'Discipline Mirror',
   description: 'A brutally honest personal mentor.',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({

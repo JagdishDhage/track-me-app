@@ -57,7 +57,7 @@ Analyze the provided information and generate a strict, data-driven analysis, fo
 - Attention span quality
 - Lifestyle imbalance
 
-Output a prompt for ChatGPT that will provide:
+Output a prompt for OpenAI's ChatGPT that will provide:
 - Brutally honest feedback
 - What the user is doing WRONG
 - What the user should STOP immediately
@@ -71,7 +71,7 @@ Output a prompt for ChatGPT that will provide:
 
 Ensure the tone is direct, strict, and analytical, with no motivational fluff or sugar-coating.
 
-ChatGPT Prompt:`, // Enforce output is the prompt for ChatGPT
+ChatGPT Prompt:`,
 });
 
 const generateAnalysisPromptFlow = ai.defineFlow(

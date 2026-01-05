@@ -23,11 +23,11 @@ export type DailySummary = {
 
 export type AnalysisResult = {
   feedback: string;
-  corrections: string;
-  habitsToBuild: string;
-  habitsToReduce: string;
-  dailyPlan: string;
-  weeklyChallenge: string;
+  makeItObvious: string;
+  makeItAttractive: string;
+  makeItEasy: string;
+  makeItSatisfying: string;
+  habitStackSuggestion: string;
   productivityScore: number;
   focusScore: number;
   selfControlScore: number;

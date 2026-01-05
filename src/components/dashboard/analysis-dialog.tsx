@@ -12,7 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import type { AnalysisResult } from '@/lib/types';
 import { ScoreGauge } from './score-gauge';
-import { AlertTriangle, ArrowRight, CheckCircle, XCircle, ArrowDownCircle } from 'lucide-react';
+import { Eye, Heart, Zap, Award, Layers, Info } from 'lucide-react';
 
 type AnalysisDialogProps = {
   isOpen: boolean;
@@ -35,10 +35,10 @@ export function AnalysisDialog({ isOpen, onClose, analysis }: AnalysisDialogProp
       <DialogContent className="max-w-3xl h-[90vh]">
         <DialogHeader>
           <DialogTitle className="font-headline text-2xl">
-            Your Brutally Honest Analysis
+            Your Atomic Habits Analysis
           </DialogTitle>
           <DialogDescription>
-            This is your data's reflection. No sugar-coating.
+            A reflection of your day through the Four Laws of Behavior Change.
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className="h-full pr-6 -mr-6">
@@ -49,33 +49,32 @@ export function AnalysisDialog({ isOpen, onClose, analysis }: AnalysisDialogProp
               <ScoreGauge label="Self-Control" score={analysis.selfControlScore} />
             </div>
 
-            <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" />
+            <Alert>
+              <Info className="h-4 w-4" />
               <AlertTitle className="font-headline">Honest Feedback</AlertTitle>
               <AlertDescription>{analysis.feedback}</AlertDescription>
             </Alert>
             
             <div className="grid md:grid-cols-2 gap-6">
-                <Section title="What to STOP" icon={<XCircle className="text-destructive"/>}>
-                    <p>{analysis.corrections}</p>
+                <Section title="1. Make It Obvious" icon={<Eye className="text-chart-1"/>}>
+                    <p>{analysis.makeItObvious}</p>
                 </Section>
-                <Section title="What to BUILD" icon={<CheckCircle className="text-chart-2"/>}>
-                    <p>{analysis.habitsToBuild}</p>
+                <Section title="2. Make It Attractive" icon={<Heart className="text-chart-3"/>}>
+                    <p>{analysis.makeItAttractive}</p>
                 </Section>
-                 <Section title="What to REDUCE" icon={<ArrowDownCircle className="text-yellow-500"/>}>
-                    <p>{analysis.habitsToReduce}</p>
+                 <Section title="3. Make It Easy" icon={<Zap className="text-chart-2"/>}>
+                    <p>{analysis.makeItEasy}</p>
+                </Section>
+                 <Section title="4. Make It Satisfying" icon={<Award className="text-yellow-500"/>}>
+                    <p>{analysis.makeItSatisfying}</p>
                 </Section>
             </div>
 
-            <Section title="Daily Correction Plan">
-                <p>{analysis.dailyPlan}</p>
-            </Section>
-
-            <Section title="Weekly Discipline Challenge">
+            <Section title="Habit Stack Suggestion">
                 <Alert>
-                    <ArrowRight className="h-4 w-4" />
-                    <AlertTitle className="font-headline">Your Challenge</AlertTitle>
-                    <AlertDescription>{analysis.weeklyChallenge}</AlertDescription>
+                    <Layers className="h-4 w-4" />
+                    <AlertTitle className="font-headline">Try This Stack</AlertTitle>
+                    <AlertDescription>{analysis.habitStackSuggestion}</AlertDescription>
                 </Alert>
             </Section>
           </div>

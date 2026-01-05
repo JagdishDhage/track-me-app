@@ -56,13 +56,13 @@ export function MetricsGrid({ summary }: MetricsGridProps) {
         title="Productive Time"
         value={formatDuration(summary.productiveTime)}
         icon={<TrendingUp className="h-4 w-4 text-muted-foreground" />}
-        color="text-chart-2"
+        color="text-green-500"
       />
       <MetricCard
         title="Distraction Time"
         value={formatDuration(summary.distractionTime)}
         icon={<TrendingDown className="h-4 w-4 text-muted-foreground" />}
-        color="text-chart-3"
+        color="text-destructive"
       />
       <MetricCard
         title="Focus Ratio"

@@ -26,16 +26,6 @@ import type { Task, TaskCategory } from '@/lib/types';
 import { formatDuration } from '@/lib/utils';
 import { useEffect, useState } from 'react';
 
-const taskTemplates = [
-  'Coding',
-  'Study',
-  'Scroll',
-  'Break',
-  'Exercise',
-  'Reading',
-  'Meeting',
-];
-
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Task name must be at least 2 characters.' }),
   category: z.enum(['Productive', 'Neutral', 'Distraction'], {
@@ -166,12 +156,12 @@ export function CurrentTaskForm({
         <div className="mt-6">
             <p className="text-sm font-medium mb-2 text-muted-foreground">Or start a template:</p>
             <div className="grid grid-cols-2 gap-2">
-                <Button variant="outline" onClick={() => handleTemplateClick('Coding', 'Productive')}>Coding</Button>
-                <Button variant="outline" onClick={() => handleTemplateClick('Study', 'Productive')}>Study</Button>
+                <Button variant="outline" onClick={() => handleTemplateClick('Deep Work', 'Productive')}>Deep Work</Button>
                 <Button variant="outline" onClick={() => handleTemplateClick('Reading', 'Productive')}>Reading</Button>
-                <Button variant="outline" onClick={() => handleTemplateClick('Exercise', 'Neutral')}>Exercise</Button>
+                <Button variant="outline" onClick={() => handleTemplateClick('Exercise', 'Productive')}>Exercise</Button>
                 <Button variant="outline" onClick={() => handleTemplateClick('Break', 'Neutral')}>Break</Button>
-                <Button variant="outline" onClick={() => handleTemplateClick('Scrolling', 'Distraction')}>Scrolling</Button>
+                <Button variant="outline" onClick={() => handleTemplateClick('Eating', 'Neutral')}>Eating</Button>
+                <Button variant="outline" onClick={() => handleTemplateClick('Social Media', 'Distraction')}>Social Media</Button>
             </div>
         </div>
       </CardContent>

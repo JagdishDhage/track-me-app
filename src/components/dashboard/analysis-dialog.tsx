@@ -23,7 +23,7 @@ type AnalysisDialogProps = {
 const Section = ({ title, children, icon }: { title: string; children: React.ReactNode, icon?: React.ReactNode }) => (
   <div>
     <h3 className="font-headline text-lg font-semibold mb-2 flex items-center gap-2">{icon}{title}</h3>
-    <div className="text-sm text-muted-foreground space-y-2 prose prose-sm max-w-none">{children}</div>
+    <div className="text-sm text-muted-foreground space-y-2 prose prose-sm dark:prose-invert max-w-none">{children}</div>
   </div>
 );
 
@@ -56,13 +56,13 @@ export function AnalysisDialog({ isOpen, onClose, analysis }: AnalysisDialogProp
             </Alert>
             
             <div className="grid md:grid-cols-2 gap-6">
-                <Section title="1. Make It Obvious" icon={<Eye className="text-chart-1"/>}>
+                <Section title="1. Make It Obvious" icon={<Eye className="text-blue-500"/>}>
                     <p>{analysis.makeItObvious}</p>
                 </Section>
-                <Section title="2. Make It Attractive" icon={<Heart className="text-chart-3"/>}>
+                <Section title="2. Make It Attractive" icon={<Heart className="text-pink-500"/>}>
                     <p>{analysis.makeItAttractive}</p>
                 </Section>
-                 <Section title="3. Make It Easy" icon={<Zap className="text-chart-2"/>}>
+                 <Section title="3. Make It Easy" icon={<Zap className="text-green-500"/>}>
                     <p>{analysis.makeItEasy}</p>
                 </Section>
                  <Section title="4. Make It Satisfying" icon={<Award className="text-yellow-500"/>}>

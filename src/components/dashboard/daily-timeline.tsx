@@ -6,10 +6,20 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn, formatDuration } from '@/lib/utils';
 import type { Task } from '@/lib/types';
 import { format } from 'date-fns';
-import { Check, Clock, Coffee, Sparkles, MoreHorizontal } from 'lucide-react';
+import { Check, Clock, Coffee, Sparkles, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+
 
 type TaskItemProps = {
   task: Task;
+  onEdit: () => void;
+  onDelete: () => void;
 };
 
 const categoryIcons = {
@@ -18,11 +28,11 @@ const categoryIcons = {
   Distraction: <Clock className="h-4 w-4" />,
 };
 
-function TaskItem({ task }: TaskItemProps) {
+function TaskItem({ task, onEdit, onDelete }: TaskItemProps) {
   const categoryClass = `category-${task.category}`;
   
   return (
-    <div className={cn("flex items-start gap-4 rounded-lg border p-3 text-sm", categoryClass)}>
+    <div className={cn("flex items-start gap-4 rounded-lg border p-3 text-sm group", categoryClass)}>
       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background">
         {categoryIcons[task.category]}
       </div>
@@ -35,6 +45,23 @@ function TaskItem({ task }: TaskItemProps) {
           {format(new Date(task.startTime), 'p')} - {task.endTime ? format(new Date(task.endTime), 'p') : 'Ongoing'}
         </div>
       </div>
+       <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity">
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem onClick={onEdit}>
+            <Pencil className="mr-2 h-4 w-4" />
+            <span>Edit</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={onDelete} className="text-destructive">
+            <Trash2 className="mr-2 h-4 w-4" />
+            <span>Delete</span>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }
@@ -56,9 +83,11 @@ function GapItem({ duration }: { duration: number }) {
 
 type DailyTimelineProps = {
     tasks: Task[];
+    onEditTask: (task: Task) => void;
+    onDeleteTask: (taskId: string) => void;
 }
 
-export function DailyTimeline({ tasks }: DailyTimelineProps) {
+export function DailyTimeline({ tasks, onEditTask, onDeleteTask }: DailyTimelineProps) {
   const chronologicalTasks = useMemo(() => [...tasks].reverse(), [tasks]);
 
     if (!tasks.length) {
@@ -93,7 +122,11 @@ export function DailyTimeline({ tasks }: DailyTimelineProps) {
               return (
                 <React.Fragment key={task.id}>
                   {gap > 60 && <GapItem duration={gap} />}
-                  <TaskItem task={task} />
+                  <TaskItem 
+                    task={task} 
+                    onEdit={() => onEditTask(task)}
+                    onDelete={() => onDeleteTask(task.id)}
+                  />
                 </React.Fragment>
               )
             })}

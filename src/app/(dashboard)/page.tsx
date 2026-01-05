@@ -9,6 +9,17 @@ import { MetricsGrid } from '@/components/dashboard/metrics-grid';
 import { DailyTimeline } from '@/components/dashboard/daily-timeline';
 import { CurrentTaskForm } from '@/components/dashboard/current-task-form';
 import { AnalysisDialog } from '@/components/dashboard/analysis-dialog';
+import { EditTaskDialog } from '@/components/dashboard/edit-task-dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 export default function DashboardPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -18,6 +29,8 @@ export default function DashboardPage() {
   const [isAnalysisOpen, setAnalysisOpen] = useState(false);
   const [isAnalyzing, setAnalyzing] = useState(false);
   const [distractionWarningShown, setDistractionWarningShown] = useState(false);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [deletingTaskId, setDeletingTaskId] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -201,6 +214,18 @@ export default function DashboardPage() {
     }
   };
 
+  const handleUpdateTask = (updatedTask: Task) => {
+    setTasks(prev => prev.map(t => t.id === updatedTask.id ? updatedTask : t));
+    setEditingTask(null);
+    toast({ title: "Task updated successfully!" });
+  };
+
+  const handleDeleteTask = () => {
+    if (!deletingTaskId) return;
+    setTasks(prev => prev.filter(t => t.id !== deletingTaskId));
+    setDeletingTaskId(null);
+    toast({ title: "Task deleted successfully." });
+  };
 
   return (
     <main className="flex-1 p-4 sm:p-6">
@@ -209,7 +234,11 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
             <MetricsGrid summary={summary} />
-            <DailyTimeline tasks={tasks} />
+            <DailyTimeline 
+              tasks={tasks} 
+              onEditTask={(task) => setEditingTask(task)}
+              onDeleteTask={(taskId) => setDeletingTaskId(taskId)}
+            />
           </div>
           <div className="lg:col-span-1">
             <CurrentTaskForm 
@@ -228,6 +257,26 @@ export default function DashboardPage() {
         onClose={() => setAnalysisOpen(false)}
         analysis={analysisResult}
       />
+       <EditTaskDialog
+        isOpen={!!editingTask}
+        onClose={() => setEditingTask(null)}
+        task={editingTask}
+        onUpdateTask={handleUpdateTask}
+      />
+      <AlertDialog open={!!deletingTaskId} onOpenChange={() => setDeletingTaskId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the task from your timeline.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setDeletingTaskId(null)}>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteTask}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </main>
   );
 }
